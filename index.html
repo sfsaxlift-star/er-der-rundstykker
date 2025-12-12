@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Er der rundstykker?</title>
+  <style>
+    :root {
+      --background: radial-gradient(circle at top left, #ffffff, #f6f6f6 45%, #ececf5);
+      --card: rgba(255, 255, 255, 0.85);
+      --text-primary: #222233;
+      --text-muted: #4a4a5e;
+      --accent: #ff5f6d;
+      --accent-2: #ffc371;
+      --shadow: 0 15px 40px rgba(34, 34, 51, 0.15);
+      --radius: 18px;
+      --transition: 180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    main {
+      width: min(900px, 100%);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 40px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .status {
+      margin: 32px 0 12px;
+      font-size: clamp(64px, 14vw, 120px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .status.yes {
+      background: linear-gradient(120deg, #3ac57a, #22ae78);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .status.no {
+      background: linear-gradient(120deg, #e44857, #c61a58);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtext {
+      text-align: center;
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .panel {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 10px 30px rgba(34, 34, 51, 0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(34, 34, 51, 0.12);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 34, 51, 0.1);
+      outline: none;
+      transition: border var(--transition), box-shadow var(--transition);
+      background: #fff;
+    }
+
+    input:focus {
+      border-color: #7c5dff;
+      box-shadow: 0 0 0 4px rgba(124, 93, 255, 0.15);
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(120deg, #7c5dff, #ff72a2);
+      box-shadow: 0 12px 30px rgba(124, 93, 255, 0.25);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(124, 93, 255, 0.35);
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(34, 34, 51, 0.08);
+      overflow: hidden;
+      margin: 12px 0 8px;
+      position: relative;
+    }
+
+    .progress span {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 260ms ease;
+    }
+
+    .metrics {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .accent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(34, 34, 51, 0.06);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Er der rundstykker?</h1>
+      <div class="accent-pill" id="goal-pill">Mål: <span id="goal-display">–</span></div>
+    </header>
+
+    <div id="status" class="status">NEJ</div>
+    <div class="subtext" id="subtext">Opdater målet for at holde øje med rundstykkerne.</div>
+
+    <div class="card">
+      <div class="progress" aria-hidden="true">
+        <span id="progress-bar"></span>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <span id="current-display">0</span>
+        <span id="percentage-display">0%</span>
+        <span id="remaining-display">Mangler: 0</span>
+      </div>
+    </div>
+
+    <div class="panel" aria-label="Indstillinger for målopdatering">
+      <div class="card">
+        <label for="goal">Mål (antal)</label>
+        <input id="goal" name="goal" type="number" min="1" step="1" placeholder="Fx 24" />
+      </div>
+      <div class="card">
+        <label for="current">Status lige nu</label>
+        <input id="current" name="current" type="number" min="0" step="1" placeholder="Fx 18" />
+      </div>
+      <div class="card" style="align-self: end;">
+        <button id="update">Opdater status</button>
+      </div>
+    </div>
+
+    <footer>
+      Når tallet for status er større eller lig med målet, bliver svaret et klart JA.
+    </footer>
+  </main>
+
+  <script>
+    const goalInput = document.getElementById('goal');
+    const currentInput = document.getElementById('current');
+    const statusText = document.getElementById('status');
+    const subtext = document.getElementById('subtext');
+    const progressBar = document.getElementById('progress-bar');
+    const goalDisplay = document.getElementById('goal-display');
+    const currentDisplay = document.getElementById('current-display');
+    const percentageDisplay = document.getElementById('percentage-display');
+    const remainingDisplay = document.getElementById('remaining-display');
+    const updateButton = document.getElementById('update');
+
+    const STORAGE_KEY = 'rundstykker-status';
+
+    const formatNumber = (value) => {
+      const number = Number(value) || 0;
+      return number.toLocaleString('da-DK');
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (error) {
+        console.error('Kunne ikke læse gemt status', error);
+        return null;
+      }
+    }
+
+    function saveState(goal, current) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ goal, current }));
+    }
+
+    function updateUI(goal, current) {
+      const safeGoal = Math.max(0, Number(goal) || 0);
+      const safeCurrent = Math.max(0, Number(current) || 0);
+      const reached = safeGoal > 0 && safeCurrent >= safeGoal;
+      const percentage = safeGoal === 0 ? 0 : Math.min(100, Math.round((safeCurrent / safeGoal) * 100));
+      const remaining = Math.max(0, safeGoal - safeCurrent);
+
+      statusText.textContent = reached ? 'JA' : 'NEJ';
+      statusText.className = `status ${reached ? 'yes' : 'no'}`;
+
+      subtext.textContent = reached
+        ? 'Målet er nået – gør klar til rundstykker!'
+        : 'Vi holder øje. Opdater status for at se, hvornår målet er nået.';
+
+      progressBar.style.transform = `scaleX(${percentage / 100})`;
+      goalDisplay.textContent = safeGoal ? formatNumber(safeGoal) : '–';
+      currentDisplay.textContent = formatNumber(safeCurrent);
+      percentageDisplay.textContent = `${percentage}%`;
+      remainingDisplay.textContent = safeGoal
+        ? `Mangler: ${formatNumber(remaining)}`
+        : 'Mangler: –';
+    }
+
+    updateButton.addEventListener('click', () => {
+      const goal = Number(goalInput.value);
+      const current = Number(currentInput.value);
+      if (!Number.isFinite(goal) || goal <= 0) {
+        alert('Angiv venligst et mål, der er større end 0.');
+        return;
+      }
+      if (!Number.isFinite(current) || current < 0) {
+        alert('Status kan ikke være negativ.');
+        return;
+      }
+      saveState(goal, current);
+      updateUI(goal, current);
+    });
+
+    const saved = loadState();
+    if (saved) {
+      goalInput.value = saved.goal;
+      currentInput.value = saved.current;
+      updateUI(saved.goal, saved.current);
+    } else {
+      updateUI(0, 0);
+    }
+  </script>
+</body>
+</html>
