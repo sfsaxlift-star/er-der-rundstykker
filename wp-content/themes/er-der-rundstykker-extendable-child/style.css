@@ -4,7 +4,7 @@ Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
 Template: extendable
 Author: Sax-Lift A/S
 Description: Rundstykker-status som shortcode-blok, bygget som et child theme af Extendable.
-Version: 7.0.0
+Version: 8.0.0
 Requires PHP: 7.4
 Text Domain: er-der-rundstykker
 */
@@ -120,22 +120,14 @@ body {
 }
 
 .erdr-hero {
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 3vw, 1.75rem);
-    max-width: 34rem;
+    max-width: 26rem;
     margin: 0 auto;
-    padding: clamp(0.9rem, 2.5vh, 1.5rem);
+    padding: clamp(1rem, 3vh, 1.75rem);
     border-radius: 28px;
     background: var(--wp--preset--color--tertiary, #fff6ea);
     border: 3px solid var(--wp--preset--color--foreground, #2b1a10);
     box-shadow: 0 16px 34px -14px rgba(43, 26, 16, 0.35);
-    text-align: left;
-}
-
-.erdr-hero__text {
-    flex: 1 1 auto;
-    min-width: 0;
+    text-align: center;
 }
 
 .erdr-hero__eyebrow {
@@ -168,34 +160,15 @@ body {
     color: var(--wp--preset--color--foreground, #2b1a10);
 }
 
-.erdr-hero__media {
-    position: relative;
-    flex: 0 0 auto;
-    width: clamp(6rem, 24vw, 9.5rem);
-    height: clamp(6rem, 24vw, 9.5rem);
-    border-radius: 20px;
-    overflow: hidden;
-    background: var(--wp--preset--color--background, #fbf1e4);
-}
-
-.erdr-hero__photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
 .erdr-hero__badge {
-    position: absolute;
-    right: -0.4rem;
-    bottom: -0.4rem;
     display: inline-block;
-    font-size: clamp(0.55rem, 1.3vh, 0.7rem);
+    margin: 0.5rem 0 0;
+    font-size: clamp(0.7rem, 1.6vh, 0.85rem);
     font-weight: 700;
     color: var(--wp--preset--color--tertiary, #fff6ea);
     background: var(--wp--preset--color--primary, #e2492a);
-    padding: 0.3rem 0.6rem;
+    padding: 0.35rem 0.9rem;
     border-radius: 999px;
-    box-shadow: 0 8px 16px -6px rgba(43, 26, 16, 0.45);
     white-space: nowrap;
 }
 
@@ -206,16 +179,4 @@ body {
     font-style: italic;
     color: var(--wp--preset--color--secondary, #8a5a34);
     max-width: 20rem;
-}
-
-@media (max-width: 420px) {
-    .erdr-hero {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .erdr-hero__media {
-        width: clamp(6rem, 40vw, 8rem);
-        height: clamp(6rem, 40vw, 8rem);
-    }
 }

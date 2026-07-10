@@ -135,14 +135,6 @@ function erdr_status_shortcode() {
                     : esc_html__( 'Ingen rundstykker i dag', 'er-der-rundstykker' );
                 ?>
             </p>
-        </div>
-        <div class="erdr-hero__media">
-            <img
-                class="erdr-hero__photo"
-                src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/rundstykker-hero.png' ); ?>"
-                alt="<?php esc_attr_e( 'Friske rundstykker', 'er-der-rundstykker' ); ?>"
-                width="800" height="744"
-            >
             <?php if ( $status['available'] ) : ?>
                 <span class="erdr-hero__badge">
                     <?php
