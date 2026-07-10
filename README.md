@@ -11,15 +11,21 @@ WordPress theme/plugin code for the site, hosted on Simply.com. Managed with Cla
 ## Deploy
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which uses `lftp` to
-mirror `wp-content/themes/er-der-rundstykker/` over FTPS to the server, deleting
-anything remote that isn't in the repo. This mirror is scoped to our own theme
-folder only — it never touches the plugins directory or anything else in
-`wp-content`, so other production plugins/themes are never at risk.
+upload `wp-content/themes/er-der-rundstykker/` over FTPS to the server.
 
-If a custom plugin is added later, deploy it the same way: a `mirror --delete`
-step scoped only to that plugin's own subfolder
-(`wp-content/plugins/<plugin-name>/`), never the whole `plugins/` directory,
-since that also holds third-party plugins we don't track.
+**This is upload-only — it never deletes remote files.** `cd`/`mkdir` into the
+target directory has intermittently failed silently on this host; combined
+with `mirror --delete` that once caused wp-core files (including
+`wp-config.php` and `wp-admin/`) to be deleted, requiring a full restore from
+a Simply.com backup. `set cmd:fail-exit true` now aborts the whole script the
+moment `cd`/`mkdir` fails, and `--delete` is not used at all, so stale files
+may accumulate on the server over time but a repeat of that bug can only add
+files, never destroy the site.
+
+If a custom plugin is added later, deploy it upload-only too, scoped to that
+plugin's own subfolder (`wp-content/plugins/<plugin-name>/`) — never mirror
+the whole `plugins/` directory, since that also holds third-party plugins we
+don't track.
 
 Required GitHub Actions secrets (Settings → Secrets and variables → Actions):
 
