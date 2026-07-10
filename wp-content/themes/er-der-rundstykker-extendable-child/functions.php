@@ -122,34 +122,29 @@ function erdr_status_shortcode() {
 
     ob_start();
     ?>
-    <div class="erdr-status erdr-status--<?php echo $status['available'] ? 'yes' : 'no'; ?>">
-        <img
-            class="erdr-status__photo"
-            src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/rundstykker-hero.png' ); ?>"
-            alt="<?php esc_attr_e( 'Friske rundstykker', 'er-der-rundstykker' ); ?>"
-            width="800" height="744"
-        >
-        <div class="erdr-status__card">
-            <p class="erdr-status__eyebrow"><?php echo esc_html( $today ); ?></p>
-            <p class="erdr-status__answer">
-                <?php echo $status['available'] ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>
+    <div
+        class="erdr-status erdr-status--<?php echo $status['available'] ? 'yes' : 'no'; ?>"
+        style="background-image: linear-gradient(to bottom, rgba(255,246,234,0.55), rgba(255,246,234,0.93) 65%), url('<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/rundstykker-hero.png' ); ?>');"
+    >
+        <p class="erdr-status__eyebrow"><?php echo esc_html( $today ); ?></p>
+        <p class="erdr-status__answer">
+            <?php echo $status['available'] ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>
+        </p>
+        <?php if ( $status['available'] ) : ?>
+            <p class="erdr-status__detail">
+                <?php
+                printf(
+                    /* translators: 1: place number, 2: time */
+                    esc_html__( 'Nr. %1$s · kl. %2$s', 'er-der-rundstykker' ),
+                    esc_html( $status['place'] ),
+                    esc_html( $status['time'] )
+                );
+                ?>
             </p>
-            <?php if ( $status['available'] ) : ?>
-                <p class="erdr-status__detail">
-                    <?php
-                    printf(
-                        /* translators: 1: place number, 2: time */
-                        esc_html__( 'Nr. %1$s · kl. %2$s', 'er-der-rundstykker' ),
-                        esc_html( $status['place'] ),
-                        esc_html( $status['time'] )
-                    );
-                    ?>
-                </p>
-            <?php endif; ?>
-            <?php if ( ! empty( $status['note'] ) ) : ?>
-                <p class="erdr-status__note"><?php echo esc_html( $status['note'] ); ?></p>
-            <?php endif; ?>
-        </div>
+        <?php endif; ?>
+        <?php if ( ! empty( $status['note'] ) ) : ?>
+            <p class="erdr-status__note"><?php echo esc_html( $status['note'] ); ?></p>
+        <?php endif; ?>
     </div>
     <?php
     return ob_get_clean();
