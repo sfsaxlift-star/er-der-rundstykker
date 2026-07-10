@@ -110,3 +110,40 @@ function erdr_get_today_status() {
         'note'      => '',
     );
 }
+
+/**
+ * [rundstykker_status] — drop this shortcode block anywhere in a page's
+ * content to show today's live status. Everything else on the page is
+ * normal, freely-editable block content.
+ */
+function erdr_status_shortcode() {
+    $status = erdr_get_today_status();
+    $today  = date_i18n( 'l \d. j. F', current_time( 'timestamp' ) );
+
+    ob_start();
+    ?>
+    <div class="erdr-status erdr-status--<?php echo $status['available'] ? 'yes' : 'no'; ?>">
+        <p class="erdr-status__eyebrow"><?php echo esc_html( $today ); ?></p>
+        <p class="erdr-status__answer">
+            <?php echo $status['available'] ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>
+        </p>
+        <?php if ( $status['available'] ) : ?>
+            <p class="erdr-status__detail">
+                <?php
+                printf(
+                    /* translators: 1: place number, 2: time */
+                    esc_html__( 'Plads %1$s · kl. %2$s', 'er-der-rundstykker' ),
+                    esc_html( $status['place'] ),
+                    esc_html( $status['time'] )
+                );
+                ?>
+            </p>
+        <?php endif; ?>
+        <?php if ( ! empty( $status['note'] ) ) : ?>
+            <p class="erdr-status__note"><?php echo esc_html( $status['note'] ); ?></p>
+        <?php endif; ?>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+add_shortcode( 'rundstykker_status', 'erdr_status_shortcode' );
