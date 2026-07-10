@@ -17,6 +17,7 @@
 # Third-party themes/plugins we didn't author - only our own are tracked
 /wp-content/themes/*
 !/wp-content/themes/er-der-rundstykker/
+!/wp-content/themes/er-der-rundstykker-extendable-child/
 /wp-content/plugins/*
 !/wp-content/plugins/.gitkeep
 

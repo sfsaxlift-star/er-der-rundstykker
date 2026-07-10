@@ -1,0 +1,103 @@
+/*
+Theme Name: Er der rundstykker (Extendable child)
+Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
+Template: extendable
+Author: Sax-Lift A/S
+Description: Rundstykker-status forsiden, bygget som et child theme af Extendable.
+Version: 1.0.0
+Requires PHP: 7.4
+Text Domain: er-der-rundstykker
+*/
+
+.rundstykker-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: var(--wp--preset--spacing--40, 2rem) var(--wp--custom--spacing--outer, 1.5rem);
+}
+
+.rundstykker-card {
+    background: var(--wp--preset--color--background, #fff);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px -20px rgba(11, 6, 32, 0.25), 0 2px 8px rgba(11, 6, 32, 0.06);
+    padding: var(--wp--preset--spacing--50, 3rem) var(--wp--preset--spacing--40, 2.5rem);
+    text-align: center;
+    max-width: 34rem;
+    width: 100%;
+    border-top: 6px solid var(--wp--preset--color--primary, #381d92);
+    animation: rundstykker-rise 0.5s ease-out;
+    font-family: var(--wp--preset--font-family--body, inherit);
+}
+
+.rundstykker-card--no {
+    border-top-color: var(--wp--preset--color--foreground, #0B0620);
+    opacity: 0.92;
+}
+
+.rundstykker-icon {
+    width: clamp(3rem, 12vw, 4.5rem);
+    height: auto;
+    margin-bottom: 0.75rem;
+}
+
+.rundstykker-date {
+    margin: 0 0 var(--wp--preset--spacing--20, 1.25rem);
+    text-transform: capitalize;
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+    color: var(--wp--preset--color--foreground, #0B0620);
+    opacity: 0.55;
+}
+
+.rundstykker-status {
+    margin: 0;
+    font-size: clamp(4.5rem, 18vw, 8rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.rundstykker-status--yes {
+    color: var(--wp--preset--color--primary, #381d92);
+}
+
+.rundstykker-status--no {
+    color: var(--wp--preset--color--foreground, #0B0620);
+}
+
+.rundstykker-headline {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.15rem, 3.5vw, 1.6rem);
+    font-weight: 600;
+    color: var(--wp--preset--color--foreground, #0B0620);
+}
+
+.rundstykker-details {
+    display: inline-block;
+    margin: var(--wp--preset--spacing--20, 1.5rem) 0 0;
+    font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+    font-weight: 600;
+    background: var(--wp--preset--color--tertiary, #F2F2FA);
+    color: var(--wp--preset--color--secondary, #1C0A63);
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+}
+
+.rundstykker-note {
+    margin: var(--wp--preset--spacing--20, 1.5rem) 0 0;
+    font-size: 0.95rem;
+    color: var(--wp--preset--color--foreground, #0B0620);
+    opacity: 0.6;
+}
+
+@keyframes rundstykker-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
