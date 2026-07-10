@@ -20,12 +20,26 @@ function erdr_register_settings() {
         'sanitize_callback' => 'rest_sanitize_boolean',
     ) );
 
+    register_setting( 'erdr_settings', 'erdr_cake_today', array(
+        'type'              => 'boolean',
+        'default'           => false,
+        'sanitize_callback' => 'rest_sanitize_boolean',
+    ) );
+
     add_settings_section( 'erdr_main', __( 'Rundstykker', 'er-der-rundstykker' ), '__return_false', 'erdr-settings' );
 
     add_settings_field(
         'erdr_monday_sales_goal_met',
         __( 'Er salgsmålene nået denne uge?', 'er-der-rundstykker' ),
         'erdr_sales_goal_field_html',
+        'erdr-settings',
+        'erdr_main'
+    );
+
+    add_settings_field(
+        'erdr_cake_today',
+        __( 'Er der kage i dag?', 'er-der-rundstykker' ),
+        'erdr_cake_field_html',
         'erdr-settings',
         'erdr_main'
     );
@@ -40,6 +54,17 @@ function erdr_sales_goal_field_html() {
         <?php esc_html_e( 'Ja — der er rundstykker på mandag', 'er-der-rundstykker' ); ?>
     </label>
     <p class="description"><?php esc_html_e( 'Fredagens plads/tidspunkt beregnes automatisk ud fra ugenummer og kræver ingen indstilling.', 'er-der-rundstykker' ); ?></p>
+    <?php
+}
+
+function erdr_cake_field_html() {
+    $checked = get_option( 'erdr_cake_today' );
+    ?>
+    <label>
+        <input type="checkbox" name="erdr_cake_today" value="1" <?php checked( $checked ); ?>>
+        <?php esc_html_e( 'Ja — der er kage i dag', 'er-der-rundstykker' ); ?>
+    </label>
+    <p class="description"><?php esc_html_e( 'Rent manuel — husk at slå den fra igen dagen efter.', 'er-der-rundstykker' ); ?></p>
     <?php
 }
 
@@ -156,3 +181,33 @@ function erdr_status_shortcode() {
     return ob_get_clean();
 }
 add_shortcode( 'rundstykker_status', 'erdr_status_shortcode' );
+
+/**
+ * [kage_status] — manual "is there cake today" toggle, set in
+ * Settings → Rundstykker. No schedule logic, just on/off.
+ */
+function erdr_cake_shortcode() {
+    $available = (bool) get_option( 'erdr_cake_today' );
+    $today     = date_i18n( 'l \d. j. F', current_time( 'timestamp' ) );
+
+    ob_start();
+    ?>
+    <div class="erdr-hero erdr-hero--<?php echo $available ? 'yes' : 'no'; ?>">
+        <div class="erdr-hero__text">
+            <p class="erdr-hero__eyebrow"><?php echo esc_html( $today ); ?></p>
+            <p class="erdr-hero__answer">
+                <?php echo $available ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>
+            </p>
+            <p class="erdr-hero__headline">
+                <?php
+                echo $available
+                    ? esc_html__( 'Der er kage i dag', 'er-der-rundstykker' )
+                    : esc_html__( 'Ingen kage i dag', 'er-der-rundstykker' );
+                ?>
+            </p>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+add_shortcode( 'kage_status', 'erdr_cake_shortcode' );
