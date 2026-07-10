@@ -132,7 +132,7 @@ function erdr_status_shortcode() {
                 <?php
                 printf(
                     /* translators: 1: place number, 2: time */
-                    esc_html__( 'Plads %1$s · kl. %2$s', 'er-der-rundstykker' ),
+                    esc_html__( 'Nr. %1$s · kl. %2$s', 'er-der-rundstykker' ),
                     esc_html( $status['place'] ),
                     esc_html( $status['time'] )
                 );
