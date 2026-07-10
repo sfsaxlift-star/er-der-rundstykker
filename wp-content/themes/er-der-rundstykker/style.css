@@ -1,0 +1,13 @@
+/*
+Theme Name: Er der rundstykker
+Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
+Author: Sax-Lift A/S
+Description: Custom theme for Er der rundstykker.
+Version: 1.0.0
+Requires PHP: 7.4
+Text Domain: er-der-rundstykker
+*/
+
+body {
+    font-family: system-ui, sans-serif;
+}

@@ -1,0 +1,26 @@
+# WordPress core - not tracked, this repo only manages our own theme/plugin code
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/xmlrpc.php
+/index.php
+!/wp-content/themes/er-der-rundstykker/index.php
+/wp-config.php
+/.htaccess
+
+# Uploads and generated content
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+/wp-content/backup*/
+
+# Third-party themes/plugins we didn't author - only our own are tracked
+/wp-content/themes/*
+!/wp-content/themes/er-der-rundstykker/
+/wp-content/plugins/*
+!/wp-content/plugins/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

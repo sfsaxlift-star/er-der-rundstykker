@@ -1,0 +1,38 @@
+name: Deploy to Simply.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ftp-deploy:
+    name: FTP deploy wp-content
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy theme
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./wp-content/themes/er-der-rundstykker/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/themes/er-der-rundstykker/
+          dangerous-clean-slate: false
+
+      - name: Deploy plugins
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./wp-content/plugins/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/plugins/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.gitkeep
