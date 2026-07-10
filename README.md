@@ -4,35 +4,45 @@ WordPress theme/plugin code for the site, hosted on Simply.com. Managed with Cla
 
 ## Structure
 
-- `wp-content/themes/er-der-rundstykker/` — the site's custom theme (tracked)
+- `wp-content/themes/er-der-rundstykker-extendable-child/` — the active theme (tracked), a child theme of the pre-installed Extendable block theme
+- `wp-content/themes/er-der-rundstykker/` — an earlier, now-inactive theme attempt (tracked, unused)
 - `wp-content/plugins/` — custom plugins (tracked; only our own, not third-party ones)
 - WordPress core, uploads, and third-party themes/plugins are **not** tracked (see `.gitignore`)
 
 ## Deploy
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which uses `lftp` to
-upload `wp-content/themes/er-der-rundstykker/` over FTPS to the server.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which uses `rsync`
+over SSH (key-based auth) to sync `wp-content/themes/er-der-rundstykker-extendable-child/`
+to the server.
 
-**This is upload-only — it never deletes remote files.** `cd`/`mkdir` into the
-target directory has intermittently failed silently on this host; combined
-with `mirror --delete` that once caused wp-core files (including
-`wp-config.php` and `wp-admin/`) to be deleted, requiring a full restore from
-a Simply.com backup. `set cmd:fail-exit true` now aborts the whole script the
-moment `cd`/`mkdir` fails, and `--delete` is not used at all, so stale files
-may accumulate on the server over time but a repeat of that bug can only add
-files, never destroy the site.
+FTP on this host turned out to be unreliable for automation: `mkdir`/`cd` into
+the target directory intermittently failed (likely the host's WAF flagging
+automated-looking commands), and once caused a stale `mirror --delete` to run
+from the wrong directory, deleting live wp-core files (`wp-config.php`,
+`wp-admin/`) before a job timeout stopped it — recovered via a Simply.com
+backup restore. SSH/SFTP is available on this host and doesn't hit the same
+issue. Note: `curl`'s SFTP support (via libssh2/WinCNG on Windows) fails to
+authenticate with ed25519 keys — use the native `ssh`/`rsync`/`scp` CLI tools
+instead, which work fine.
 
-If a custom plugin is added later, deploy it upload-only too, scoped to that
-plugin's own subfolder (`wp-content/plugins/<plugin-name>/`) — never mirror
-the whole `plugins/` directory, since that also holds third-party plugins we
+`rsync --delete` here is scoped only to our own theme folder, so it can only
+ever affect files we own — never `wp-admin`, `wp-config.php`, or anything
+outside that one directory.
+
+If a custom plugin is added later, deploy it the same way, scoped to that
+plugin's own subfolder (`wp-content/plugins/<plugin-name>/`) — never sync the
+whole `plugins/` directory, since that also holds third-party plugins we
 don't track.
 
 Required GitHub Actions secrets (Settings → Secrets and variables → Actions):
 
-- `FTP_HOST`
-- `FTP_USERNAME`
-- `FTP_PASSWORD`
-- `FTP_SERVER_DIR` — path to `wp-content` on the server
+- `SSH_HOST`
+- `SSH_USERNAME`
+- `SSH_PRIVATE_KEY` — private key whose public half is registered in Simply.com's SSH-nøgler panel
+- `SSH_REMOTE_DIR` — path to `wp-content` on the server (e.g. `/var/www/erderrundstykker.dk/public_html/wp-content`)
+
+(`FTP_HOST`/`FTP_USERNAME`/`FTP_PASSWORD`/`FTP_SERVER_DIR` secrets still exist
+from the earlier FTP approach but are unused by the current workflow.)
 
 ## Local workflow
 

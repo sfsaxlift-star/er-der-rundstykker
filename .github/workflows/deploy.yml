@@ -6,39 +6,27 @@ on:
   workflow_dispatch:
 
 jobs:
-  ftp-deploy:
-    name: FTP deploy wp-content
+  ssh-deploy:
+    name: SSH deploy wp-content
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
-
       - name: Deploy theme
         timeout-minutes: 3
         env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_REMOTE_DIR: ${{ secrets.SSH_REMOTE_DIR }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" <<EOF
-          set cmd:fail-exit true
-          set net:timeout 15
-          set net:max-retries 2
-          set net:reconnect-interval-base 5
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate yes
-          set ftp:passive-mode true
-          set mirror:use-pget-n 1
-          mkdir -p "$FTP_SERVER_DIR/themes/er-der-rundstykker/"
-          cd "$FTP_SERVER_DIR/themes/er-der-rundstykker/"
-          pwd
-          lcd ./wp-content/themes/er-der-rundstykker/
-          mirror --reverse --verbose --parallel=1 ./ ./
-          bye
-          EOF
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            ./wp-content/themes/er-der-rundstykker-extendable-child/ \
+            "$SSH_USERNAME@$SSH_HOST:$SSH_REMOTE_DIR/themes/er-der-rundstykker-extendable-child/"
