@@ -4,7 +4,7 @@ Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
 Template: extendable
 Author: Sax-Lift A/S
 Description: Rundstykker-status som shortcode-blok, bygget som et child theme af Extendable.
-Version: 6.0.0
+Version: 7.0.0
 Requires PHP: 7.4
 Text Domain: er-der-rundstykker
 */
@@ -14,7 +14,12 @@ html, body {
 }
 
 body {
-    background: radial-gradient(circle at 50% 0%, #fff8ee 0%, var(--wp--preset--color--background, #fbf1e4) 55%, #f5e2c4 100%);
+    background-color: var(--wp--preset--color--background, #fbf1e4);
+    background-image:
+        linear-gradient(rgba(255, 248, 238, 0.8), rgba(255, 248, 238, 0.8)),
+        url("assets/rundstykker-hero.png");
+    background-repeat: no-repeat, repeat;
+    background-size: cover, 70px 65px;
     display: flex;
     flex-direction: column;
 }
