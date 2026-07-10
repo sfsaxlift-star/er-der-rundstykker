@@ -25,8 +25,12 @@ jobs:
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH_OPTS="-i ~/.ssh/deploy_key -o StrictHostKeyChecking=no"
+
+          ssh $SSH_OPTS "$SSH_USERNAME@$SSH_HOST" \
+            "mkdir -p '$SSH_REMOTE_DIR/themes/er-der-rundstykker-extendable-child'"
 
           rsync -avz --delete \
-            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            -e "ssh $SSH_OPTS" \
             ./wp-content/themes/er-der-rundstykker-extendable-child/ \
             "$SSH_USERNAME@$SSH_HOST:$SSH_REMOTE_DIR/themes/er-der-rundstykker-extendable-child/"
