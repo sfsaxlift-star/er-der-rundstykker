@@ -4,12 +4,12 @@
     "settings": {
         "color": {
             "palette": [
-                { "slug": "background", "color": "#fdf6ec", "name": "Background" },
-                { "slug": "foreground", "color": "#4a2f1c", "name": "Foreground" },
-                { "slug": "primary", "color": "#a0522d", "name": "Primary" },
-                { "slug": "secondary", "color": "#8a6a4a", "name": "Secondary" },
-                { "slug": "tertiary", "color": "#f5e3c8", "name": "Background Alt" },
-                { "slug": "accent", "color": "#d97706", "name": "Accent" }
+                { "slug": "background", "color": "#fbf1e4", "name": "Background" },
+                { "slug": "foreground", "color": "#2b1a10", "name": "Foreground" },
+                { "slug": "primary", "color": "#e2492a", "name": "Primary" },
+                { "slug": "secondary", "color": "#8a5a34", "name": "Secondary" },
+                { "slug": "tertiary", "color": "#fff6ea", "name": "Background Alt" },
+                { "slug": "accent", "color": "#f0a63f", "name": "Accent" }
             ]
         }
     },
@@ -19,10 +19,23 @@
             "text": "var(--wp--preset--color--foreground)"
         },
         "elements": {
+            "heading": {
+                "typography": {
+                    "fontFamily": "var(--wp--preset--font-family--baloo-tamma-2)"
+                },
+                "color": {
+                    "text": "var(--wp--preset--color--foreground)"
+                }
+            },
+            "link": {
+                "color": {
+                    "text": "var(--wp--preset--color--primary)"
+                }
+            },
             "button": {
                 "color": {
                     "background": "var(--wp--preset--color--primary)",
-                    "text": "var(--wp--preset--color--background)"
+                    "text": "var(--wp--preset--color--tertiary)"
                 },
                 "border": {
                     "radius": "999px"
