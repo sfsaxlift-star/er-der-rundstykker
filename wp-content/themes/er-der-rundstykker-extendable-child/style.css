@@ -4,7 +4,7 @@ Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
 Template: extendable
 Author: Sax-Lift A/S
 Description: Rundstykker-status som shortcode-blok, bygget som et child theme af Extendable.
-Version: 5.0.0
+Version: 6.0.0
 Requires PHP: 7.4
 Text Domain: er-der-rundstykker
 */
@@ -114,31 +114,37 @@ body {
     color: var(--wp--preset--color--secondary, #8a5a34);
 }
 
-.erdr-status {
-    position: relative;
-    text-align: center;
-    max-width: 28rem;
+.erdr-hero {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    max-width: 34rem;
     margin: 0 auto;
-    padding: clamp(1.25rem, 4vh, 2.25rem) clamp(1.25rem, 5vw, 2rem);
-    border-radius: 24px;
-    border: 2px solid var(--wp--preset--color--foreground, #2b1a10);
-    box-shadow: 0 16px 30px -12px rgba(43, 26, 16, 0.35);
-    background-size: cover;
-    background-position: center;
+    padding: clamp(0.9rem, 2.5vh, 1.5rem);
+    border-radius: 28px;
+    background: var(--wp--preset--color--tertiary, #fff6ea);
+    border: 3px solid var(--wp--preset--color--foreground, #2b1a10);
+    box-shadow: 0 16px 34px -14px rgba(43, 26, 16, 0.35);
+    text-align: left;
 }
 
-.erdr-status__eyebrow {
-    margin: 0 0 0.2rem;
+.erdr-hero__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.erdr-hero__eyebrow {
+    margin: 0 0 0.15rem;
     font-style: italic;
     letter-spacing: 0.06em;
-    font-size: clamp(0.65rem, 1.5vh, 0.8rem);
+    font-size: clamp(0.6rem, 1.4vh, 0.75rem);
     text-transform: capitalize;
     color: var(--wp--preset--color--secondary, #8a5a34);
 }
 
-.erdr-status__answer {
+.erdr-hero__answer {
     margin: 0;
-    font-size: clamp(1.75rem, 6vh, 3.25rem);
+    font-size: clamp(2rem, 7.5vh, 3.75rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -146,25 +152,65 @@ body {
     color: var(--wp--preset--color--primary, #e2492a);
 }
 
-.erdr-status--yes .erdr-status__answer {
+.erdr-hero--yes .erdr-hero__answer {
     color: #2f8f4e;
 }
 
-.erdr-status__detail {
-    display: inline-block;
-    margin: 0.4rem 0 0;
-    font-size: clamp(0.75rem, 1.8vh, 1rem);
+.erdr-hero__headline {
+    margin: 0.25rem 0 0;
     font-weight: 600;
-    color: var(--wp--preset--color--tertiary, #fff6ea);
-    background: var(--wp--preset--color--primary, #e2492a);
-    padding: 0.3rem 0.9rem;
-    border-radius: 999px;
+    font-size: clamp(0.8rem, 1.9vh, 1rem);
+    color: var(--wp--preset--color--foreground, #2b1a10);
 }
 
-.erdr-status__note {
-    margin: 0.4rem auto 0;
+.erdr-hero__media {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(6rem, 24vw, 9.5rem);
+    height: clamp(6rem, 24vw, 9.5rem);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--wp--preset--color--background, #fbf1e4);
+}
+
+.erdr-hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.erdr-hero__badge {
+    position: absolute;
+    right: -0.4rem;
+    bottom: -0.4rem;
+    display: inline-block;
+    font-size: clamp(0.55rem, 1.3vh, 0.7rem);
+    font-weight: 700;
+    color: var(--wp--preset--color--tertiary, #fff6ea);
+    background: var(--wp--preset--color--primary, #e2492a);
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 16px -6px rgba(43, 26, 16, 0.45);
+    white-space: nowrap;
+}
+
+.erdr-hero__note {
+    margin: 0.5rem auto 0;
+    text-align: center;
     font-size: clamp(0.65rem, 1.4vh, 0.8rem);
     font-style: italic;
     color: var(--wp--preset--color--secondary, #8a5a34);
-    max-width: 16rem;
+    max-width: 20rem;
+}
+
+@media (max-width: 420px) {
+    .erdr-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .erdr-hero__media {
+        width: clamp(6rem, 40vw, 8rem);
+        height: clamp(6rem, 40vw, 8rem);
+    }
 }

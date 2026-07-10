@@ -122,30 +122,44 @@ function erdr_status_shortcode() {
 
     ob_start();
     ?>
-    <div
-        class="erdr-status erdr-status--<?php echo $status['available'] ? 'yes' : 'no'; ?>"
-        style="background-image: linear-gradient(to bottom, rgba(255,246,234,0.55), rgba(255,246,234,0.93) 65%), url('<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/rundstykker-hero.png' ); ?>');"
-    >
-        <p class="erdr-status__eyebrow"><?php echo esc_html( $today ); ?></p>
-        <p class="erdr-status__answer">
-            <?php echo $status['available'] ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>
-        </p>
-        <?php if ( $status['available'] ) : ?>
-            <p class="erdr-status__detail">
+    <div class="erdr-hero erdr-hero--<?php echo $status['available'] ? 'yes' : 'no'; ?>">
+        <div class="erdr-hero__text">
+            <p class="erdr-hero__eyebrow"><?php echo esc_html( $today ); ?></p>
+            <p class="erdr-hero__answer">
+                <?php echo $status['available'] ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>
+            </p>
+            <p class="erdr-hero__headline">
                 <?php
-                printf(
-                    /* translators: 1: place number, 2: time */
-                    esc_html__( 'Nr. %1$s · kl. %2$s', 'er-der-rundstykker' ),
-                    esc_html( $status['place'] ),
-                    esc_html( $status['time'] )
-                );
+                echo $status['available']
+                    ? esc_html__( 'Der er rundstykker i dag', 'er-der-rundstykker' )
+                    : esc_html__( 'Ingen rundstykker i dag', 'er-der-rundstykker' );
                 ?>
             </p>
-        <?php endif; ?>
-        <?php if ( ! empty( $status['note'] ) ) : ?>
-            <p class="erdr-status__note"><?php echo esc_html( $status['note'] ); ?></p>
-        <?php endif; ?>
+        </div>
+        <div class="erdr-hero__media">
+            <img
+                class="erdr-hero__photo"
+                src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/rundstykker-hero.png' ); ?>"
+                alt="<?php esc_attr_e( 'Friske rundstykker', 'er-der-rundstykker' ); ?>"
+                width="800" height="744"
+            >
+            <?php if ( $status['available'] ) : ?>
+                <span class="erdr-hero__badge">
+                    <?php
+                    printf(
+                        /* translators: 1: place number, 2: time */
+                        esc_html__( 'Nr. %1$s · kl. %2$s', 'er-der-rundstykker' ),
+                        esc_html( $status['place'] ),
+                        esc_html( $status['time'] )
+                    );
+                    ?>
+                </span>
+            <?php endif; ?>
+        </div>
     </div>
+    <?php if ( ! empty( $status['note'] ) ) : ?>
+        <p class="erdr-hero__note"><?php echo esc_html( $status['note'] ); ?></p>
+    <?php endif; ?>
     <?php
     return ob_get_clean();
 }
