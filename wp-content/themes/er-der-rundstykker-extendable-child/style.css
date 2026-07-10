@@ -4,7 +4,7 @@ Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
 Template: extendable
 Author: Sax-Lift A/S
 Description: Rundstykker-status som shortcode-blok, bygget som et child theme af Extendable.
-Version: 8.0.0
+Version: 8.1.0
 Requires PHP: 7.4
 Text Domain: er-der-rundstykker
 */
@@ -67,6 +67,7 @@ body {
 
 .wp-block-heading:is(h1) {
     font-size: clamp(1.3rem, 4vh, 2rem) !important;
+    font-weight: 800 !important;
     margin: 0 0 0.2em !important;
     text-align: center;
 }
