@@ -123,6 +123,11 @@ function erdr_status_shortcode() {
     ob_start();
     ?>
     <div class="erdr-status erdr-status--<?php echo $status['available'] ? 'yes' : 'no'; ?>">
+        <svg class="erdr-status__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="38" rx="26" ry="18" fill="#e8a860"/>
+            <ellipse cx="32" cy="34" rx="26" ry="18" fill="#f3c081"/>
+            <path d="M20 30 Q26 24 32 30 Q38 24 44 30" stroke="#a0522d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
         <p class="erdr-status__eyebrow"><?php echo esc_html( $today ); ?></p>
         <p class="erdr-status__answer">
             <?php echo $status['available'] ? esc_html__( 'JA', 'er-der-rundstykker' ) : esc_html__( 'NEJ', 'er-der-rundstykker' ); ?>

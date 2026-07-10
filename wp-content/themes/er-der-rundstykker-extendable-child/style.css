@@ -4,35 +4,47 @@ Theme URI: https://github.com/sfsaxlift-star/er-der-rundstykker
 Template: extendable
 Author: Sax-Lift A/S
 Description: Rundstykker-status som shortcode-blok, bygget som et child theme af Extendable.
-Version: 2.0.0
+Version: 3.0.0
 Requires PHP: 7.4
 Text Domain: er-der-rundstykker
 */
 
+body {
+    background-color: var(--wp--preset--color--background, #fdf6ec);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23c88a4a' fill-opacity='0.16'%3E%3Cellipse cx='30' cy='28' rx='20' ry='14'/%3E%3Cpath d='M17 26 Q30 18 43 26' stroke='%23a0522d' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-opacity='0.35'/%3E%3Cellipse cx='105' cy='80' rx='20' ry='14'/%3E%3Cpath d='M92 78 Q105 70 118 78' stroke='%23a0522d' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-opacity='0.35'/%3E%3Cellipse cx='35' cy='112' rx='16' ry='11'/%3E%3Cpath d='M24 110 Q35 104 46 110' stroke='%23a0522d' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 140px 140px;
+}
+
+.erdr-eyebrow {
+    font-style: italic;
+    letter-spacing: 0.08em;
+    color: var(--wp--preset--color--secondary, #8a6a4a);
+}
+
 .erdr-status {
     text-align: center;
     padding: var(--wp--preset--spacing--50, 3rem) var(--wp--preset--spacing--40, 2rem);
-    border: 2px solid var(--wp--preset--color--foreground, #0a0a0a);
-    border-radius: 8px;
-    background: var(--wp--preset--color--background, #fff);
+    border: 3px solid var(--wp--preset--color--primary, #a0522d);
+    border-radius: 32px;
+    background: var(--wp--preset--color--tertiary, #f5e3c8);
+    box-shadow: 0 20px 50px -20px rgba(74, 47, 28, 0.35), 0 2px 8px rgba(74, 47, 28, 0.08);
     max-width: 30rem;
     margin: 0 auto;
 }
 
-.erdr-eyebrow {
-    font-family: var(--wp--preset--font-family--space-mono, ui-monospace, monospace);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--wp--preset--color--secondary, #525252);
+.erdr-status__icon {
+    width: clamp(3.5rem, 14vw, 5rem);
+    height: auto;
+    margin-bottom: 0.5rem;
 }
 
 .erdr-status__eyebrow {
     margin: 0 0 1rem;
-    font-family: var(--wp--preset--font-family--space-mono, ui-monospace, monospace);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.8rem;
-    color: var(--wp--preset--color--secondary, #525252);
+    font-style: italic;
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+    color: var(--wp--preset--color--secondary, #8a6a4a);
 }
 
 .erdr-status__answer {
@@ -40,8 +52,9 @@ Text Domain: er-der-rundstykker
     font-size: clamp(4rem, 16vw, 7rem);
     font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--wp--preset--color--foreground, #0a0a0a);
+    letter-spacing: -0.02em;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--wp--preset--color--foreground, #4a2f1c);
 }
 
 .erdr-status--yes .erdr-status__answer {
@@ -51,17 +64,18 @@ Text Domain: er-der-rundstykker
 .erdr-status__detail {
     display: inline-block;
     margin: 1.5rem 0 0;
-    font-family: var(--wp--preset--font-family--space-mono, ui-monospace, monospace);
     font-size: clamp(1rem, 2.5vw, 1.2rem);
     font-weight: 600;
-    color: var(--wp--preset--color--foreground, #0a0a0a);
-    background: var(--wp--preset--color--tertiary, #f4f4f4);
-    padding: 0.5rem 1.1rem;
-    border-radius: 6px;
+    color: var(--wp--preset--color--foreground, #4a2f1c);
+    background: #fffaf0;
+    border: 1px solid var(--wp--preset--color--primary, #a0522d);
+    padding: 0.5rem 1.3rem;
+    border-radius: 999px;
 }
 
 .erdr-status__note {
     margin: 1.25rem 0 0;
     font-size: 0.9rem;
-    color: var(--wp--preset--color--secondary, #525252);
+    font-style: italic;
+    color: var(--wp--preset--color--secondary, #8a6a4a);
 }
