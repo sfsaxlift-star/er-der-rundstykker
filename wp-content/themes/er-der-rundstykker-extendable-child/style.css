@@ -45,7 +45,7 @@ Text Domain: er-der-rundstykker
 }
 
 .erdr-status--yes .erdr-status__answer {
-    color: var(--wp--preset--color--accent, #d97706);
+    color: #2f8f4e;
 }
 
 .erdr-status__detail {
