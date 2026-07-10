@@ -124,9 +124,15 @@ function erdr_status_shortcode() {
     ?>
     <div class="erdr-status erdr-status--<?php echo $status['available'] ? 'yes' : 'no'; ?>">
         <svg class="erdr-status__icon" viewBox="0 0 64 64" aria-hidden="true">
-            <ellipse cx="32" cy="38" rx="26" ry="18" fill="#e8a860"/>
-            <ellipse cx="32" cy="34" rx="26" ry="18" fill="#f3c081"/>
-            <path d="M20 30 Q26 24 32 30 Q38 24 44 30" stroke="#a0522d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="32" cy="36" rx="25" ry="21" fill="#b97a3f"/>
+            <ellipse cx="32" cy="32" rx="25" ry="21" fill="#dd9f56"/>
+            <ellipse cx="32" cy="28" rx="22" ry="17" fill="#eec07f"/>
+            <path d="M13 29 L51 29" stroke="#a5652f" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 12 L32 44" stroke="#a5652f" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="0.9" fill="#a5652f" opacity="0.6"/>
+            <circle cx="26" cy="17" r="0.9" fill="#a5652f" opacity="0.6"/>
+            <circle cx="40" cy="18" r="0.9" fill="#a5652f" opacity="0.6"/>
+            <circle cx="45" cy="23" r="0.9" fill="#a5652f" opacity="0.6"/>
         </svg>
         <p class="erdr-status__eyebrow"><?php echo esc_html( $today ); ?></p>
         <p class="erdr-status__answer">
