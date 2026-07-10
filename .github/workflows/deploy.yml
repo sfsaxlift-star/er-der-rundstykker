@@ -27,8 +27,9 @@ jobs:
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate yes
-          mirror --reverse --verbose --delete \
-            ./wp-content/themes/er-der-rundstykker/ \
-            "$FTP_SERVER_DIR/themes/er-der-rundstykker/"
+          mkdir -p "$FTP_SERVER_DIR/themes/er-der-rundstykker/"
+          cd "$FTP_SERVER_DIR/themes/er-der-rundstykker/"
+          lcd ./wp-content/themes/er-der-rundstykker/
+          mirror --reverse --verbose --delete ./ ./
           bye
           EOF
