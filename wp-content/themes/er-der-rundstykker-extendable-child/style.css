@@ -34,8 +34,10 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: clamp(0.75rem, 3vh, 2rem) !important;
-    padding-bottom: clamp(0.75rem, 3vh, 2rem) !important;
+    padding-top: clamp(0.4rem, 1.5vh, 1rem) !important;
+    padding-bottom: clamp(0.4rem, 1.5vh, 1rem) !important;
+    padding-left: clamp(1rem, 4vw, 2rem) !important;
+    padding-right: clamp(1rem, 4vw, 2rem) !important;
 }
 
 .entry-content > *:first-child,
@@ -49,20 +51,41 @@ body {
 }
 
 .wp-block-spacer {
-    height: clamp(0.6rem, 2.5vh, 1.5rem) !important;
+    height: clamp(0.25rem, 1.2vh, 0.6rem) !important;
 }
 
-.wp-block-heading {
-    margin-top: 0.3em;
-    margin-bottom: 0.3em;
+.wp-block-heading:is(h1) {
+    font-size: clamp(1.3rem, 4vh, 2rem) !important;
+    margin: 0 0 0.2em !important;
+    text-align: center;
+}
+
+.wp-block-heading:is(h2) {
+    font-size: clamp(1rem, 2.6vh, 1.3rem) !important;
+    margin: 0.3em 0 0.3em !important;
+    text-align: center;
+}
+
+.wp-block-post-content > .wp-block-paragraph {
+    font-size: clamp(0.8rem, 1.8vh, 1rem);
+    margin: 0 0 0.2em;
+    text-align: center;
 }
 
 .wp-block-list {
-    font-size: clamp(0.9rem, 2vh, 1.05rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: clamp(0.7rem, 1.6vh, 0.85rem);
+    text-align: center;
 }
 
 .wp-block-list li {
-    margin-bottom: 0.35em;
+    margin: 0;
 }
 
 .erdr-eyebrow {
@@ -74,8 +97,8 @@ body {
 .erdr-status {
     position: relative;
     text-align: center;
-    padding: clamp(1.25rem, 4vh, 2.5rem) clamp(1.25rem, 5vw, 2rem);
-    border-radius: 32px;
+    padding: clamp(0.75rem, 2.5vh, 1.5rem) clamp(1.25rem, 5vw, 2rem);
+    border-radius: 24px;
     background: var(--wp--preset--color--tertiary, #fff6ea);
     box-shadow: 0 24px 60px -20px rgba(226, 73, 42, 0.35), 0 2px 8px rgba(43, 26, 16, 0.08);
     max-width: 30rem;
@@ -99,17 +122,17 @@ body {
 
 .erdr-status__icon {
     position: relative;
-    width: clamp(3.5rem, 14vw, 5rem);
+    width: clamp(1.75rem, 6vh, 2.75rem);
     height: auto;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
 }
 
 .erdr-status__eyebrow {
     position: relative;
-    margin: 0 0 1rem;
+    margin: 0 0 0.4rem;
     font-style: italic;
     letter-spacing: 0.06em;
-    font-size: 0.9rem;
+    font-size: clamp(0.7rem, 1.6vh, 0.85rem);
     text-transform: capitalize;
     color: var(--wp--preset--color--secondary, #8a5a34);
 }
@@ -117,7 +140,7 @@ body {
 .erdr-status__answer {
     position: relative;
     margin: 0;
-    font-size: clamp(3rem, 12vh, 7rem);
+    font-size: clamp(2rem, 7vh, 4.5rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -132,19 +155,19 @@ body {
 .erdr-status__detail {
     position: relative;
     display: inline-block;
-    margin: 1.5rem 0 0;
-    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    margin: 0.6rem 0 0;
+    font-size: clamp(0.85rem, 2vh, 1.1rem);
     font-weight: 600;
     color: var(--wp--preset--color--tertiary, #fff6ea);
     background: var(--wp--preset--color--primary, #e2492a);
-    padding: 0.55rem 1.4rem;
+    padding: 0.4rem 1.1rem;
     border-radius: 999px;
 }
 
 .erdr-status__note {
     position: relative;
-    margin: 1.25rem 0 0;
-    font-size: 0.9rem;
+    margin: 0.6rem 0 0;
+    font-size: clamp(0.7rem, 1.6vh, 0.85rem);
     font-style: italic;
     color: var(--wp--preset--color--secondary, #8a5a34);
 }
