@@ -1,0 +1,129 @@
+<div id="rundstykker-wrap" style="text-align:center; padding:0px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+  <div style="font-weight:800; letter-spacing:-0.02em; font-size:72px; margin:0 0 0px; white-space:nowrap;">
+    Er der rundstykker?
+  </div>
+
+  <div id="answer" style="font-weight:900; line-height:1; font-size:clamp(56px,12vw,140px);">
+    Indlæser…
+  </div>
+
+  <!-- Images row (same line) -->
+  <div id="products" style="
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:40px;
+    flex-wrap:nowrap;
+  ">
+    <!-- Rundstykker -->
+    <div class="product" style="position:relative;">
+      <div class="check" aria-hidden="true" style="
+        position:absolute;
+        top:-18px;
+        right:-18px;
+        font-size:32px;
+        display:none;
+      ">✅</div>
+
+      <img
+        src="http://erderrundstykker.dk/wp-content/uploads/2025/12/cropped-almindelige_rundstykker.webp"
+        alt="Rundstykker"
+        style="height:140px; width:auto; display:block;"
+      />
+    </div>
+
+    <!-- Kanelstang -->
+    <div class="product" style="position:relative;">
+      <div class="check" aria-hidden="true" style="
+        position:absolute;
+        top:-18px;
+        right:-18px;
+        font-size:32px;
+        display:none;
+      ">✅</div>
+
+      <img
+        src="http://erderrundstykker.dk/wp-content/uploads/2025/12/Kanelstang-m-hvid-glasur.webp"
+        alt="Kanelstang"
+        style="height:140px; width:auto; display:block;"
+      />
+    </div>
+  </div>
+
+  <div id="meta" style="margin-top:18px; font-size:14px; opacity:.7;"></div>
+  <div id="status-time" style="margin-top:8px; font-size:12px; opacity:.55;"></div>
+</div>
+
+<script>
+(function () {
+  const PUBLISHED_KEY =
+    "2PACX-1vTldGQ9Rk-6N_UR0tOriF5eW6Bj5usIz5gqfZjYCMCuO0NPAnTmYVnYmu3BBd6jPD06wUcYl2wd2EY9";
+
+  // Read A1 (status) + A2 (edited time) as CSV
+  const CSV_URL =
+    `https://docs.google.com/spreadsheets/d/e/${PUBLISHED_KEY}/pub?gid=0&single=true&output=csv&range=A1:A2`;
+
+  const answerEl = document.getElementById("answer");
+  const metaEl = document.getElementById("meta");
+  const timeEl = document.getElementById("status-time");
+
+  if (!answerEl) return;
+
+  function normalizeYesNo(raw) {
+    const v = String(raw ?? "").trim().toLowerCase();
+    if (["ja","yes","true","1","y"].includes(v)) return "JA";
+    if (["nej","no","false","0","n"].includes(v)) return "NEJ";
+    return v ? String(raw).trim() : "NEJ";
+  }
+
+  // Get first CSV field from a row (handles quotes + commas)
+  function firstField(row) {
+    row = String(row ?? "").trim();
+    if (!row) return "";
+    if (row.startsWith('"')) {
+      const end = row.indexOf('",', 1);
+      if (end !== -1) return row.slice(1, end);
+      return row.replace(/^"(.*)"$/, "$1");
+    }
+    const comma = row.indexOf(",");
+    return comma !== -1 ? row.slice(0, comma) : row;
+  }
+
+  function setChecksVisible(isYes) {
+    document.querySelectorAll("#products .check").forEach(el => {
+      el.style.display = isYes ? "block" : "none";
+    });
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(CSV_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      const text = await res.text();
+      const rows = text.replace(/\r/g, "").trim().split("\n");
+
+      const status = firstField(rows[0]);   // A1
+      const updated = firstField(rows[1]);  // A2
+
+      const result = normalizeYesNo(status);
+      answerEl.textContent = result;
+
+      // ✅ show checkmarks only when YES
+      setChecksVisible(result === "JA");
+
+      metaEl.textContent = "";
+      timeEl.textContent = updated ? ("Opdateret " + updated) : "";
+    } catch (e) {
+      console.error(e);
+      answerEl.textContent = "FEJL";
+      metaEl.textContent = "Kunne ikke hente Google Sheet";
+      timeEl.textContent = "";
+      setChecksVisible(false);
+    }
+  }
+
+  load();
+})();
+</script>
